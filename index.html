@@ -251,6 +251,11 @@ h3 a:hover { color: var(--accent); }
   gap: 28px;
   align-items: baseline;
 }
+.prow { grid-template-columns: 116px 88px 1fr; align-items: start; }
+.prow dt { padding-top: 3px; }
+.pthumb { display: block; width: 88px; aspect-ratio: 3 / 4; border: 1px solid var(--rule); border-radius: 3px; background: #fff; overflow: hidden; }
+.pthumb:hover { border-color: var(--accent); }
+.pthumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .row dt {
   font-family: var(--mono);
   font-size: 13px;
@@ -315,8 +320,8 @@ footer {
 
 .more { display: none; }
 .links .short { display: none; }
-:root[data-theme="dark"] .thumb { filter: brightness(0.86); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .thumb { filter: brightness(0.86); } }
+:root[data-theme="dark"] .thumb, :root[data-theme="dark"] .pthumb { filter: brightness(0.86); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .thumb, :root:not([data-theme="light"]) .pthumb { filter: brightness(0.86); } }
 
 @media (max-width: 600px) {
   .summary:not(.open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
@@ -346,6 +351,10 @@ footer {
   .paper-links { gap: 8px 20px; font-size: 15px; }
   .papers { gap: 44px; }
   .row { grid-template-columns: 1fr; gap: 0; }
+  .prow { grid-template-columns: 72px 1fr; column-gap: 14px; }
+  .prow .pthumb { width: 72px; grid-column: 1; grid-row: 1 / span 2; margin-top: 4px; }
+  .prow dt { grid-column: 2; grid-row: 1; padding-top: 0; }
+  .prow dd { grid-column: 2; grid-row: 2; }
   .viewer-frame { padding: 4px; }
 }
 </style>
@@ -448,12 +457,12 @@ footer {
   <section id="posters" aria-labelledby="posters-h">
     <h2 id="posters-h">Posters</h2>
     <dl class="rows stacked">
-      <div class="row"><dt>Nov 2026</dt><dd><span class="item">A Connectome Interpreter for Brain Foundation Model: From Direct to Directed Connectivity</span><span class="where"><span class="event">KHBM Fall Conference</span><span class="host">Korean Society for Human Brain Mapping · Jeju</span></span><span class="row-links"><a href="#poster-khbm-2026">poster</a></span></dd></div>
-      <div class="row"><dt>Jan 2026</dt><dd><span class="item">Brain Foundation Model with Multi-Task Masking: Region, Random, and Future Prediction</span><span class="where"><span class="event">Neurosplash Winter Workshop</span><span class="host">KSBNS Higher-Level Cognition Section · Jecheon</span></span><span class="row-links"><a href="#poster-neurosplash-2026">poster</a></span></dd></div>
-      <div class="row"><dt>Dec 2025</dt><dd><span class="item">Brain Foundation Model with Multi-Task Masking: Region, Random, and Future Prediction</span><span class="where"><span class="event">CNIR Workshop</span><span class="host">IBS Center for Neuroscience Imaging Research · Suwon</span></span><span class="row-links"><a href="#poster-cnir-2025">poster</a></span></dd></div>
-      <div class="row"><dt>Dec 2024</dt><dd><span class="item">Brain Decoding: Forrest Gump Movie Reconstruction from Brain Activity</span><span class="where"><span class="event">CNIR Workshop</span><span class="host">IBS Center for Neuroscience Imaging Research · Suwon</span></span><span class="row-links"><a href="#poster-cnir-2024">poster</a></span></dd></div>
-      <div class="row"><dt>Dec 2023</dt><dd><span class="item">Deciphering the Mind’s Cinema: High-Fidelity Reconstruction of Forrest Gump from Brain Activity</span><span class="where"><span class="event">CNIR Workshop</span><span class="host">IBS Center for Neuroscience Imaging Research · Suwon</span></span><span class="row-links"><a href="#poster-cnir-2023">poster</a></span></dd></div>
-      <div class="row"><dt>Summer 2023</dt><dd><span class="item">Data-driven discovery of the brain dynamics using variational inference</span><span class="where"><span class="event">CNIR Summer School</span><span class="host">IBS Center for Neuroscience Imaging Research · Suwon</span></span><span class="row-links"><a href="#poster-cnir-summer-2023">poster</a></span></dd></div>
+      <div class="row prow"><dt>Nov 2026</dt><a class="pthumb" href="#poster-khbm-2026" aria-label="Open poster"><img src="posters/khbm2026_thumb.jpg" alt="" width="310" height="480" loading="lazy"></a><dd><span class="item">A Connectome Interpreter for Brain Foundation Model: From Direct to Directed Connectivity</span><span class="where"><span class="event">KHBM Fall Conference</span><span class="host">Korean Society for Human Brain Mapping · Jeju</span></span><span class="row-links"><a href="#poster-khbm-2026">poster</a></span></dd></div>
+      <div class="row prow"><dt>Jan 2026</dt><a class="pthumb" href="#poster-neurosplash-2026" aria-label="Open poster"><img src="posters/neurosplash2026_thumb.jpg" alt="" width="360" height="295" loading="lazy"></a><dd><span class="item">Brain Foundation Model with Multi-Task Masking: Region, Random, and Future Prediction</span><span class="where"><span class="event">Neurosplash Winter Workshop</span><span class="host">KSBNS Higher-Level Cognition Section · Jecheon</span></span><span class="row-links"><a href="#poster-neurosplash-2026">poster</a></span></dd></div>
+      <div class="row prow"><dt>Dec 2025</dt><a class="pthumb" href="#poster-cnir-2025" aria-label="Open poster"><img src="posters/cnir2025_thumb.jpg" alt="" width="360" height="480" loading="lazy"></a><dd><span class="item">Brain Foundation Model with Multi-Task Masking: Region, Random, and Future Prediction</span><span class="where"><span class="event">CNIR Workshop</span><span class="host">IBS Center for Neuroscience Imaging Research · Suwon</span></span><span class="row-links"><a href="#poster-cnir-2025">poster</a></span></dd></div>
+      <div class="row prow"><dt>Dec 2024</dt><a class="pthumb" href="#poster-cnir-2024" aria-label="Open poster"><img src="posters/cnir2024_thumb.jpg" alt="" width="360" height="480" loading="lazy"></a><dd><span class="item">Brain Decoding: Forrest Gump Movie Reconstruction from Brain Activity</span><span class="where"><span class="event">CNIR Workshop</span><span class="host">IBS Center for Neuroscience Imaging Research · Suwon</span></span><span class="row-links"><a href="#poster-cnir-2024">poster</a></span></dd></div>
+      <div class="row prow"><dt>Dec 2023</dt><a class="pthumb" href="#poster-cnir-2023" aria-label="Open poster"><img src="posters/cnir2023_thumb.jpg" alt="" width="360" height="480" loading="lazy"></a><dd><span class="item">Deciphering the Mind’s Cinema: High-Fidelity Reconstruction of Forrest Gump from Brain Activity</span><span class="where"><span class="event">CNIR Workshop</span><span class="host">IBS Center for Neuroscience Imaging Research · Suwon</span></span><span class="row-links"><a href="#poster-cnir-2023">poster</a></span></dd></div>
+      <div class="row prow"><dt>Summer 2023</dt><a class="pthumb" href="#poster-cnir-summer-2023" aria-label="Open poster"><img src="posters/cnir_summer2023_thumb.jpg" alt="" width="360" height="480" loading="lazy"></a><dd><span class="item">Data-driven discovery of the brain dynamics using variational inference</span><span class="where"><span class="event">CNIR Summer School</span><span class="host">IBS Center for Neuroscience Imaging Research · Suwon</span></span><span class="row-links"><a href="#poster-cnir-summer-2023">poster</a></span></dd></div>
     </dl>
   </section>
 
