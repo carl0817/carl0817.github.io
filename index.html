@@ -309,6 +309,7 @@ footer {
 }
 
 .more { display: none; }
+.links .short { display: none; }
 :root[data-theme="dark"] .thumb { filter: brightness(0.86); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .thumb { filter: brightness(0.86); } }
 
@@ -320,10 +321,19 @@ footer {
   .viewer { gap: 20px; }
   .topnav-inner { padding: 10px 20px; gap: 18px; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
   .topnav-inner::-webkit-scrollbar { display: none; }
-  .intro { grid-template-columns: 1fr; gap: 24px; }
+  .intro { grid-template-columns: 84px 1fr; gap: 16px 18px; align-items: center; }
+  .intro-text { display: contents; }
+  .intro-text > * { grid-column: 1 / -1; }
+  .intro-text > h1 { grid-column: 2; grid-row: 1; align-self: end; }
+  .intro-text > .role { grid-column: 2; grid-row: 2; align-self: start; margin-top: -10px; }
+  .intro .portrait { grid-column: 1; grid-row: 1 / span 2; }
+  .links .full { display: none; }
+  .links .short { display: inline; }
+  .place .sep { display: none; }
+  .place .loc, .place .when { display: block; }
   .summary { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
-  .portrait { order: -1; margin-top: 0; width: 120px; }
-  h1 { font-size: 32px; }
+  .portrait { margin-top: 0; width: 84px; }
+  h1 { font-size: 27px; }
   .viewer h1 { font-size: 22px; }
   .paper { grid-template-columns: 1fr; gap: 12px; }
   .thumb { width: 100%; }
@@ -358,7 +368,7 @@ footer {
       <p>I am a student in the integrated M.S.–Ph.D. program of the Department of Biomedical Engineering at <a href="https://www.skku.edu/eng/">Sungkyunkwan University</a>, advised by <a href="https://scholar.google.com/citations?user=N7uX1isAAAAJ&hl=en">Seok-Jun Hong</a>. My research is in <strong class="key">NeuroAI</strong>, where neuroscience and artificial intelligence have begun to constrain one another. <strong class="key">Foundation models</strong> and <strong class="key">generative models</strong> trained at scale on natural images, video and language develop internal representations that resemble those of the human brain, and this resemblance has changed the purpose of <strong class="key">brain decoding</strong>. Once a demonstration that mental content could be recovered at all, decoding now serves as a measurement: what can be recovered from neural activity, and through which model, indicates what the brain represents and how that representation is organized. I use these models as instruments for studying the human brain.</p>
       <p>My broader interest is in <strong class="key">intelligence</strong> itself. The brain maintains a model of the world and revises it continually from incomplete sensory evidence, and I seek to understand how far the <strong class="key">world models</strong> now emerging in artificial intelligence follow the same principles, and where the two still diverge.</p>
       <ul class="links">
-        <li><a href="mailto:jmk000817@g.skku.edu">jmk000817@g.skku.edu</a></li>
+        <li><a href="mailto:jmk000817@g.skku.edu"><span class="full">jmk000817@g.skku.edu</span><span class="short">Email</span></a></li>
         <li><a href="#cv">CV</a></li>
         <li><a href="https://github.com/carl0817">GitHub</a></li>
         <li><a href="https://www.combinelab.net/">COMBINE Lab</a></li>
@@ -378,7 +388,7 @@ footer {
           <h3><a href="https://openreview.net/forum?id=wcPaLT8GKW">A Connectome Interpreter for Brain Foundation Model: From Direct to Directed Connectivity</a></h3>
           <p class="authors"><strong>Myeonggyo Jeong</strong>, Seok-Jun Hong</p>
           <p class="venue">International Conference on Learning Representations</p>
-          <p class="place">California, USA · April 2027</p>
+          <p class="place"><span class="loc">California, USA</span><span class="sep"> · </span><span class="when">April 2027</span></p>
           <p class="paper-links"><a href="https://openreview.net/forum?id=wcPaLT8GKW">OpenReview</a></p>
           <p class="summary">Brain foundation models predict many traits well, yet what they compute internally has remained a black box. We show that the self-attention of a model trained with bias-free learnable region tokens recovers the brain’s direct connectivity, and AXON extends it to directed connectivity, validated against mouse and macaque tract-tracing and human simulations. The resulting connectivity broadly outperforms state-of-the-art foundation models in predicting demographics, behavioral traits and task states.</p>
           <button class="more" type="button" aria-expanded="false">more</button>
@@ -392,7 +402,7 @@ footer {
           <h3><a href="https://openreview.net/forum?id=BQve3NDB09">Directed connectivity mapping through a self-attention mechanism in the human brain foundation model</a></h3>
           <p class="authors"><strong>Myeonggyo Jeong</strong>, Seok-Jun Hong</p>
           <p class="venue">Cognitive Computational Neuroscience, extended abstract</p>
-          <p class="place">New York University, New York, USA · August 2026</p>
+          <p class="place"><span class="loc">New York University, New York, USA</span><span class="sep"> · </span><span class="when">August 2026</span></p>
           <p class="paper-links"><a href="https://openreview.net/forum?id=BQve3NDB09">OpenReview</a></p>
           <p class="summary">A brain foundation model explains each region’s signal as a weighted sum of the past signals of other regions, which is the idea behind effective connectivity. We therefore read directed connectivity straight from its self-attention weights. In simulations with a known ground-truth network this estimate outperforms classical methods (VAR, Granger causality, rDCM), and on Human Connectome Project data it reveals hierarchically organized directed interactions.</p>
           <button class="more" type="button" aria-expanded="false">more</button>
@@ -406,7 +416,7 @@ footer {
           <h3><a href="https://openreview.net/forum?id=DA35yjfe6v">Cross-Subject Brain Decoding for Naturalistic Movie Reconstruction</a></h3>
           <p class="authors"><strong>Myeonggyo Jeong</strong>, Seok-Jun Hong</p>
           <p class="venue">Cognitive Computational Neuroscience, extended abstract</p>
-          <p class="place">University of Amsterdam, Amsterdam, Netherlands · August 2025</p>
+          <p class="place"><span class="loc">University of Amsterdam, Amsterdam, Netherlands</span><span class="sep"> · </span><span class="when">August 2025</span></p>
           <p class="paper-links"><a href="https://openreview.net/forum?id=DA35yjfe6v">OpenReview</a><a href="https://2025.ccneuro.org/abstract_pdf/Jeong_2025_Cross-Subject_Brain_Decoding__Naturalistic_Movie.pdf">PDF</a></p>
           <p class="summary">Brain activity during movie watching is represented differently in each person, so decoders are usually trained one subject at a time. We combine inter-subject functional alignment, which captures the representation shared across viewers, with subject-specific tokens that mark individual differences, and a whole-brain Transformer maps fMRI to CLIP image and text embeddings. A video diffusion model (AnimateDiff with FreeInit) then renders temporally coherent movies, and the decoder extends to new participants with only minimal fine-tuning.</p>
           <button class="more" type="button" aria-expanded="false">more</button>
@@ -420,7 +430,7 @@ footer {
           <h3><a href="https://2024.ccneuro.org/pdf/465_Paper_authored_CCN-MGJ_Authored.pdf">High-Fidelity Movie Reconstruction based on the fMRI decoding of Hierarchical Brain Activity</a></h3>
           <p class="authors"><strong>Myeonggyo Jeong</strong>, Seok-Jun Hong</p>
           <p class="venue">Cognitive Computational Neuroscience</p>
-          <p class="place">Massachusetts Institute of Technology, Boston, USA · August 2024</p>
+          <p class="place"><span class="loc">Massachusetts Institute of Technology, Boston, USA</span><span class="sep"> · </span><span class="when">August 2024</span></p>
           <p class="paper-links"><a href="https://2024.ccneuro.org/pdf/465_Paper_authored_CCN-MGJ_Authored.pdf">PDF</a></p>
           <p class="summary">Reconstructing movies from brain activity is harder than reconstructing images because of their spatiotemporal dynamics. We build an fMRI encoding and decoding framework on three self-supervised models, VideoMAE, CLIP and a latent diffusion model, and add temporally smoothed latent representations (TESLAR) to keep consecutive frames consistent. A brain-encoding analysis selects the cortical areas that carry each kind of visual feature, which yields photorealistic and semantically richer reconstructions.</p>
           <button class="more" type="button" aria-expanded="false">more</button>
