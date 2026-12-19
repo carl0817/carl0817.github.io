@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Myeonggyo Jeong</title>
+<meta name="claude:search" content="Academic homepage of Myeonggyo Jeong, an integrated M.S.–Ph.D. student at Sungkyunkwan University working on NeuroAI, fMRI brain decoding and brain foundation models. A single clean column with a portrait, a short bio, profile links, papers with their first figure, poster presentations, education, honors and teaching. Clicking a figure, a poster or the CV opens it at full size on its own view.">
+<meta name="description" content="Myeonggyo Jeong works on NeuroAI and human brain decoding at Sungkyunkwan University: movie reconstruction from fMRI, cross-subject decoders and brain foundation models.">
+<meta name="author" content="Myeonggyo Jeong">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Myeonggyo Jeong">
+<meta property="og:description" content="NeuroAI and human brain decoding with large foundation models. Sungkyunkwan University.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f55c4'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'%3EMJ%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Myeonggyo Jeong","jobTitle":"Integrated M.S.–Ph.D. student","affiliation":{"@type":"CollegeOrUniversity","name":"Sungkyunkwan University"},"sameAs":["https://github.com/carl0817"],"knowsAbout":["NeuroAI","Brain decoding","fMRI","Foundation models"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout: one 800px column. Header = bio left, portrait right. Papers = figure left, text right.
+   Lists (posters, education, honors, teaching) = date column left, text right.
+   A figure, a poster or the CV opens in a wider viewer selected by the URL hash. */
+:root {
+  --bg: #fbfcfd;
+  --ink: #171b22;
+  --muted: #5d6675;
+  --rule: #e1e5eb;
+  --accent: #1f55c4;
+  --tint: #eef2f8;
+  --key-a: #1f55c4;
+  --key-b: #7a3bd1;
+  --display: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1217;
+    --ink: #e7eaf0;
+    --muted: #98a2b3;
+    --rule: #262c36;
+    --accent: #8fb1ff;
+    --tint: #181d26;
+    --key-a: #8fb1ff;
+    --key-b: #c9a6ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1217;
+  --ink: #e7eaf0;
+  --muted: #98a2b3;
+  --rule: #262c36;
+  --accent: #8fb1ff;
+  --tint: #181d26;
+  --key-a: #8fb1ff;
+  --key-b: #c9a6ff;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+p { margin: 0; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+
+/* Top navigation */
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+}
+.topnav-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.topnav a { color: var(--muted); }
+.topnav a:hover { color: var(--accent); text-decoration: none; }
+
+main, .viewer {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 56px 24px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+/* Header */
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 168px;
+  gap: 44px;
+  align-items: start;
+}
+.intro-text { display: flex; flex-direction: column; gap: 16px; }
+h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 38px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.key {
+  font-weight: 600;
+  color: var(--key-a);
+  background: linear-gradient(90deg, var(--key-a), var(--key-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.role { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+.portrait {
+  margin-top: 8px;
+  width: 168px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: var(--tint);
+  object-fit: cover;
+}
+
+/* Sections */
+section { display: flex; flex-direction: column; gap: 28px; scroll-margin-top: 64px; }
+.intro { scroll-margin-top: 80px; }
+h2 {
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Papers */
+.papers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+.paper {
+  display: grid;
+  grid-template-columns: 232px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+.thumb {
+  display: block;
+  width: 232px;
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: #ffffff;
+  padding: 6px;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+.thumb:hover { border-color: var(--accent); }
+.thumb img { width: 100%; height: 100%; object-fit: contain; }
+.paper-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+a.tag { text-decoration: none; }
+a.tag:hover { background: var(--accent); color: var(--bg, #fff); }
+.tag {
+  align-self: flex-start;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--tint);
+  border-radius: 3px;
+  padding: 1px 7px;
+  margin-bottom: 2px;
+}
+h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+h3 a { color: var(--ink); }
+h3 a:hover { color: var(--accent); }
+.authors { font-size: 15px; }
+.authors strong { font-weight: 600; }
+.venue { font-size: 15px; color: var(--muted); font-style: italic; }
+.place { font-size: 14px; color: var(--muted); }
+.paper-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.summary {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto; margin-top: 6px; font-size: 15px; color: var(--muted); }
+
+/* Dated lists */
+.rows { margin: 0; display: flex; flex-direction: column; gap: 18px; }
+.row {
+  display: grid;
+  grid-template-columns: 232px 1fr;
+  gap: 28px;
+  align-items: baseline;
+}
+.row dt {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.row dd { margin: 0; font-size: 15px; }
+.row dd .item { display: block; font-weight: 500; }
+.row dd .row-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.row dd .where {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+  margin-top: 2px;
+  font-size: 14px;
+}
+.row dd .event { color: var(--ink); }
+.row dd .host { color: var(--muted); }
+.rows.stacked .row dd .where { display: block; }
+.rows.stacked .row dd .event, .rows.stacked .row dd .host { display: block; }
+
+footer {
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Viewer for a figure, a poster or the CV */
+.viewer { max-width: 1080px; gap: 24px; }
+.back {
+  align-self: flex-start;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.viewer h1 { font-size: 26px; line-height: 1.25; }
+.viewer-meta { color: var(--muted); font-size: 15px; }
+.viewer-pages { display: flex; flex-direction: column; gap: 16px; }
+.viewer-frame {
+  display: block;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: #ffffff;
+  padding: 8px;
+}
+.viewer-frame img { width: 100%; height: auto; }
+.viewer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.more { display: none; }
+:root[data-theme="dark"] .thumb { filter: brightness(0.86); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .thumb { filter: brightness(0.86); } }
+
+@media (max-width: 600px) {
+  .summary:not(.open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+  .more { display: inline-block; align-self: flex-start; margin-top: 2px; padding: 4px 0; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 500; color: var(--accent); cursor: pointer; }
+  .topnav-inner { padding-right: 56px !important; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); }
+  main, .viewer { padding: 36px 20px 48px; gap: 44px; }
+  .viewer { gap: 20px; }
+  .topnav-inner { padding: 10px 20px; gap: 18px; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .topnav-inner::-webkit-scrollbar { display: none; }
+  .intro { grid-template-columns: 1fr; gap: 24px; }
+  .summary { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+  .portrait { order: -1; margin-top: 0; width: 120px; }
+  h1 { font-size: 32px; }
+  .viewer h1 { font-size: 22px; }
+  .paper { grid-template-columns: 1fr; gap: 12px; }
+  .thumb { width: 100%; }
+  .links { gap: 10px 20px; font-size: 16px; }
+  .paper-links { gap: 8px 20px; font-size: 15px; }
+  .papers { gap: 44px; }
+  .row { grid-template-columns: 1fr; gap: 0; }
+  .viewer-frame { padding: 4px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav" id="topnav" aria-label="Sections">
+  <div class="topnav-inner">
+    <a href="#about">About</a>
+    <a href="#publications">Publications</a>
+    <a href="#posters">Posters</a>
+    <a href="#education">Education</a>
+    <a href="#honors">Honors</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#cv">CV</a>
+  </div>
+</nav>
+
+<main id="home">
+
+  <header class="intro" id="about">
+    <div class="intro-text">
+      <h1>Myeonggyo Jeong</h1>
+      <p class="role">Integrated M.S.–Ph.D. student · Sungkyunkwan University</p>
+      <p>I am a student in the integrated M.S.–Ph.D. program of the Department of Biomedical Engineering at <a href="https://www.skku.edu/eng/">Sungkyunkwan University</a>, advised by <a href="https://scholar.google.com/citations?user=N7uX1isAAAAJ&hl=en">Seok-Jun Hong</a>. My research is in <strong class="key">NeuroAI</strong>, where neuroscience and artificial intelligence have begun to constrain one another. <strong class="key">Foundation models</strong> and <strong class="key">generative models</strong> trained at scale on natural images, video and language develop internal representations that resemble those of the human brain, and this resemblance has changed the purpose of <strong class="key">brain decoding</strong>. Once a demonstration that mental content could be recovered at all, decoding now serves as a measurement: what can be recovered from neural activity, and through which model, indicates what the brain represents and how that representation is organized. I use these models as instruments for studying the human brain.</p>
+      <p>My broader interest is in <strong class="key">intelligence</strong> itself. The brain maintains a model of the world and revises it continually from incomplete sensory evidence, and I seek to understand how far the <strong class="key">world models</strong> now emerging in artificial intelligence follow the same principles, and where the two still diverge.</p>
+      <ul class="links">
+        <li><a href="mailto:jmk000817@g.skku.edu">jmk000817@g.skku.edu</a></li>
+        <li><a href="#cv">CV</a></li>
+        <li><a href="https://github.com/carl0817">GitHub</a></li>
+        <li><a href="https://www.combinelab.net/">COMBINE Lab</a></li>
+      </ul>
+    </div>
+    <img class="portrait" src="photo.jpg" alt="Portrait of Myeonggyo Jeong" width="940" height="940">
+  </header>
+
+  <section id="publications" aria-labelledby="publications-h">
+    <h2 id="publications-h">Publications</h2>
+    <ul class="papers">
+
+      <li class="paper">
+        <a class="thumb" href="#figure-iclr-2027"><img src="figs/iclr2027_thumb.jpg" alt="Figure 1: a brain foundation model whose attention is converted into directed connectivity"></a>
+        <div class="paper-text">
+          <a class="tag" href="https://iclr.cc/Conferences/2027" target="_blank" rel="noopener">ICLR 2027</a>
+          <h3><a href="https://openreview.net/forum?id=wcPaLT8GKW">A Connectome Interpreter for Brain Foundation Model: From Direct to Directed Connectivity</a></h3>
+          <p class="authors"><strong>Myeonggyo Jeong</strong>, Seok-Jun Hong</p>
+          <p class="venue">International Conference on Learning Representations</p>
+          <p class="place">California, USA · April 2027</p>
+          <p class="paper-links"><a href="https://openreview.net/forum?id=wcPaLT8GKW">OpenReview</a></p>
+          <p class="summary">Brain foundation models predict many traits well, yet what they compute internally has remained a black box. We show that the self-attention of a model trained with bias-free learnable region tokens recovers the brain’s direct connectivity, and AXON extends it to directed connectivity, validated against mouse and macaque tract-tracing and human simulations. The resulting connectivity broadly outperforms state-of-the-art foundation models in predicting demographics, behavioral traits and task states.</p>
+          <button class="more" type="button" aria-expanded="false">more</button>
+        </div>
+      </li>
+
+      <li class="paper">
+        <a class="thumb" href="#figure-ccn-2026"><img src="figs/ccn2026_thumb.jpg" alt="Figure 1: a brain foundation model trained on simulated brain signals with known directed connectivity"></a>
+        <div class="paper-text">
+          <a class="tag" href="https://2026.ccneuro.org/" target="_blank" rel="noopener">CCN 2026</a>
+          <h3><a href="https://openreview.net/forum?id=BQve3NDB09">Directed connectivity mapping through a self-attention mechanism in the human brain foundation model</a></h3>
+          <p class="authors"><strong>Myeonggyo Jeong</strong>, Seok-Jun Hong</p>
+          <p class="venue">Cognitive Computational Neuroscience, extended abstract</p>
+          <p class="place">New York University, New York, USA · August 2026</p>
+          <p class="paper-links"><a href="https://openreview.net/forum?id=BQve3NDB09">OpenReview</a></p>
+          <p class="summary">A brain foundation model explains each region’s signal as a weighted sum of the past signals of other regions, which is the idea behind effective connectivity. We therefore read directed connectivity straight from its self-attention weights. In simulations with a known ground-truth network this estimate outperforms classical methods (VAR, Granger causality, rDCM), and on Human Connectome Project data it reveals hierarchically organized directed interactions.</p>
+          <button class="more" type="button" aria-expanded="false">more</button>
+        </div>
+      </li>
+
+      <li class="paper">
+        <a class="thumb" href="#figure-ccn-2025"><img src="figs/ccn2025_thumb.jpg" alt="Figure 1: the three-stage cross-subject movie decoding pipeline"></a>
+        <div class="paper-text">
+          <a class="tag" href="https://2025.ccneuro.org/" target="_blank" rel="noopener">CCN 2025</a>
+          <h3><a href="https://openreview.net/forum?id=DA35yjfe6v">Cross-Subject Brain Decoding for Naturalistic Movie Reconstruction</a></h3>
+          <p class="authors"><strong>Myeonggyo Jeong</strong>, Seok-Jun Hong</p>
+          <p class="venue">Cognitive Computational Neuroscience, extended abstract</p>
+          <p class="place">University of Amsterdam, Amsterdam, Netherlands · August 2025</p>
+          <p class="paper-links"><a href="https://openreview.net/forum?id=DA35yjfe6v">OpenReview</a><a href="https://2025.ccneuro.org/abstract_pdf/Jeong_2025_Cross-Subject_Brain_Decoding__Naturalistic_Movie.pdf">PDF</a></p>
+          <p class="summary">Brain activity during movie watching is represented differently in each person, so decoders are usually trained one subject at a time. We combine inter-subject functional alignment, which captures the representation shared across viewers, with subject-specific tokens that mark individual differences, and a whole-brain Transformer maps fMRI to CLIP image and text embeddings. A video diffusion model (AnimateDiff with FreeInit) then renders temporally coherent movies, and the decoder extends to new participants with only minimal fine-tuning.</p>
+          <button class="more" type="button" aria-expanded="false">more</button>
+        </div>
+      </li>
+
+      <li class="paper">
+        <a class="thumb" href="#figure-ccn-2024"><img src="figs/ccn2024_thumb.jpg" alt="Figure 1: movie reconstruction from fMRI with VideoMAE, CLIP and a latent diffusion model"></a>
+        <div class="paper-text">
+          <a class="tag" href="https://2024.ccneuro.org/" target="_blank" rel="noopener">CCN 2024</a>
+          <h3><a href="https://2024.ccneuro.org/pdf/465_Paper_authored_CCN-MGJ_Authored.pdf">High-Fidelity Movie Reconstruction based on the fMRI decoding of Hierarchical Brain Activity</a></h3>
+          <p class="authors"><strong>Myeonggyo Jeong</strong>, Seok-Jun Hong</p>
+          <p class="venue">Cognitive Computational Neuroscience</p>
+          <p class="place">Massachusetts Institute of Technology, Boston, USA · August 2024</p>
+          <p class="paper-links"><a href="https://2024.ccneuro.org/pdf/465_Paper_authored_CCN-MGJ_Authored.pdf">PDF</a></p>
+          <p class="summary">Reconstructing movies from brain activity is harder than reconstructing images because of their spatiotemporal dynamics. We build an fMRI encoding and decoding framework on three self-supervised models, VideoMAE, CLIP and a latent diffusion model, and add temporally smoothed latent representations (TESLAR) to keep consecutive frames consistent. A brain-encoding analysis selects the cortical areas that carry each kind of visual feature, which yields photorealistic and semantically richer reconstructions.</p>
+          <button class="more" type="button" aria-expanded="false">more</button>
+        </div>
+      </li>
+
+    </ul>
+  </section>
+
+  <section id="posters" aria-labelledby="posters-h">
+    <h2 id="posters-h">Posters</h2>
+    <dl class="rows stacked">
+      <div class="row"><dt>Nov 2026</dt><dd><span class="item">A Connectome Interpreter for Brain Foundation Model: From Direct to Directed Connectivity</span><span class="where"><span class="event">KHBM Fall Conference</span><span class="host">Korean Society for Human Brain Mapping · Jeju</span></span><span class="row-links"><a href="#poster-khbm-2026">poster</a></span></dd></div>
+      <div class="row"><dt>Jan 2026</dt><dd><span class="item">Brain Foundation Model with Multi-Task Masking: Region, Random, and Future Prediction</span><span class="where"><span class="event">Neurosplash Winter Workshop</span><span class="host">KSBNS Higher-Level Cognition Section · Jecheon</span></span><span class="row-links"><a href="#poster-neurosplash-2026">poster</a></span></dd></div>
+      <div class="row"><dt>Dec 2025</dt><dd><span class="item">Brain Foundation Model with Multi-Task Masking: Region, Random, and Future Prediction</span><span class="where"><span class="event">CNIR Workshop</span><span class="host">IBS Center for Neuroscience Imaging Research · Suwon</span></span><span class="row-links"><a href="#poster-cnir-2025">poster</a></span></dd></div>
+      <div class="row"><dt>Dec 2024</dt><dd><span class="item">Brain Decoding: Forrest Gump Movie Reconstruction from Brain Activity</span><span class="where"><span class="event">CNIR Workshop</span><span class="host">IBS Center for Neuroscience Imaging Research · Suwon</span></span><span class="row-links"><a href="#poster-cnir-2024">poster</a></span></dd></div>
+      <div class="row"><dt>Dec 2023</dt><dd><span class="item">Deciphering the Mind’s Cinema: High-Fidelity Reconstruction of Forrest Gump from Brain Activity</span><span class="where"><span class="event">CNIR Workshop</span><span class="host">IBS Center for Neuroscience Imaging Research · Suwon</span></span><span class="row-links"><a href="#poster-cnir-2023">poster</a></span></dd></div>
+      <div class="row"><dt>Summer 2023</dt><dd><span class="item">Data-driven discovery of the brain dynamics using variational inference</span><span class="where"><span class="event">CNIR Summer School</span><span class="host">IBS Center for Neuroscience Imaging Research · Suwon</span></span><span class="row-links"><a href="#poster-cnir-summer-2023">poster</a></span></dd></div>
+    </dl>
+  </section>
+
+  <section id="education" aria-labelledby="education-h">
+    <h2 id="education-h">Education</h2>
+    <dl class="rows stacked">
+      <div class="row"><dt>2024 – now</dt><dd><span class="item">Integrated M.S.–Ph.D. in Biomedical Engineering</span><span class="where"><span class="event">Sungkyunkwan University</span><span class="host">Suwon, South Korea</span></span></dd></div>
+      <div class="row"><dt>2021 – 2024</dt><dd><span class="item">B.S. in Biomedical Engineering</span><span class="where"><span class="event">Sungkyunkwan University</span><span class="host">Suwon, South Korea</span></span></dd></div>
+    </dl>
+  </section>
+
+  <section id="honors" aria-labelledby="honors-h">
+    <h2 id="honors-h">Honors</h2>
+    <dl class="rows stacked">
+      <div class="row"><dt>2024 – now</dt><dd><span class="item">Outstanding Graduate Student Scholarship</span><span class="where"><span class="event">Sungkyunkwan University</span></span></dd></div>
+      <div class="row"><dt>2023</dt><dd><span class="item">Student Success Scholarship</span><span class="where"><span class="event">Sungkyunkwan University</span></span></dd></div>
+      <div class="row"><dt>2022</dt><dd><span class="item">Global Leader Learning Scholarship</span><span class="where"><span class="event">Sungkyunkwan University</span></span></dd></div>
+      <div class="row"><dt>2021 – 2023</dt><dd><span class="item">Samsung Scholarship</span><span class="where"><span class="event">Sungkyunkwan University</span></span></dd></div>
+    </dl>
+  </section>
+
+  <section id="teaching" aria-labelledby="teaching-h">
+    <h2 id="teaching-h">Teaching</h2>
+    <dl class="rows stacked">
+      <div class="row"><dt>Fall 2026</dt><dd><span class="item">Bio Signals and Systems</span><span class="where"><span class="event">Teaching assistant</span><span class="host">Sungkyunkwan University</span></span></dd></div>
+      <div class="row"><dt>Spring 2025, 2026</dt><dd><span class="item">Introduction to Human-level Artificial Intelligence</span><span class="where"><span class="event">Teaching assistant</span><span class="host">Sungkyunkwan University</span></span></dd></div>
+      <div class="row"><dt>Fall 2024, 2025</dt><dd><span class="item">Bio Data Mining</span><span class="where"><span class="event">Teaching assistant</span><span class="host">Sungkyunkwan University</span></span></dd></div>
+      <div class="row"><dt>Spring 2024</dt><dd><span class="item">Biostatistics and Big Data</span><span class="where"><span class="event">Teaching assistant</span><span class="host">Sungkyunkwan University</span></span></dd></div>
+    </dl>
+  </section>
+
+  <footer>© 2026 Myeonggyo Jeong. Last updated December 2026.</footer>
+
+</main>
+
+<article class="viewer" id="viewer" hidden>
+  <a class="back" href="#about" id="viewer-back">← Back to home</a>
+  <h1 id="viewer-title"></h1>
+  <p class="viewer-meta" id="viewer-meta"></p>
+  <div class="viewer-pages" id="viewer-pages"></div>
+  <p class="viewer-actions" id="viewer-actions"></p>
+</article>
+
+<script>
+// Each entry is one full-size view, opened by its URL hash.
+var VIEWS = {
+  "cv": {
+    title: "Curriculum Vitae",
+    meta: "Myeonggyo Jeong · December 2026",
+    pages: ["cv/cv-1.png", "cv/cv-2.png"],
+    pdf: "cv/Myeonggyo_Jeong_CV.pdf",
+    back: "#about"
+  },
+  "poster-khbm-2026": {
+    title: "A Connectome Interpreter for Brain Foundation Model: From Direct to Directed Connectivity",
+    meta: "Poster · KHBM Fall Conference · Jeju · November 2026",
+    pages: ["posters/khbm2026.jpg"],
+    back: "#posters",
+    paper: "https://openreview.net/forum?id=wcPaLT8GKW"
+  },
+  "poster-neurosplash-2026": {
+    title: "Brain Foundation Model with Multi-Task Masking: Region, Random, and Future Prediction",
+    meta: "Poster · Neurosplash Winter Workshop · Jecheon · January 2026",
+    pages: ["posters/neurosplash2026.jpg"],
+    back: "#posters"
+  },
+  "poster-cnir-2025": {
+    title: "Brain Foundation Model with Multi-Task Masking: Region, Random, and Future Prediction",
+    meta: "Poster · CNIR Workshop · Suwon · December 2025",
+    pages: ["posters/cnir2025.jpg"],
+    back: "#posters"
+  },
+  "poster-cnir-2024": {
+    title: "Brain Decoding: Forrest Gump Movie Reconstruction from Brain Activity",
+    meta: "Poster · CNIR Workshop · Suwon · December 2024",
+    pages: ["posters/cnir2024.jpg"],
+    back: "#posters"
+  },
+  "poster-cnir-2023": {
+    title: "Deciphering the Mind’s Cinema: High-Fidelity Reconstruction of Forrest Gump from Brain Activity",
+    meta: "Poster · CNIR Workshop · Suwon · December 2023",
+    pages: ["posters/cnir2023.jpg"],
+    back: "#posters"
+  },
+  "poster-cnir-summer-2023": {
+    title: "Data-driven discovery of the brain dynamics using variational inference",
+    meta: "Poster · CNIR Summer School · Suwon · Summer 2023",
+    pages: ["posters/cnir_summer2023.jpg"],
+    back: "#posters"
+  },
+  "figure-iclr-2027": {
+    title: "A Connectome Interpreter for Brain Foundation Model: From Direct to Directed Connectivity",
+    meta: "Figure 1 · ICLR 2027",
+    pages: ["figs/iclr2027_fig1.png"],
+    back: "#publications",
+    paper: "https://openreview.net/forum?id=wcPaLT8GKW"
+  },
+  "figure-ccn-2026": {
+    title: "Directed connectivity mapping through a self-attention mechanism in the human brain foundation model",
+    meta: "Figure 1 · CCN 2026",
+    pages: ["figs/ccn2026_fig1.png"],
+    back: "#publications",
+    paper: "https://openreview.net/forum?id=BQve3NDB09"
+  },
+  "figure-ccn-2025": {
+    title: "Cross-Subject Brain Decoding for Naturalistic Movie Reconstruction",
+    meta: "Figure 1 · CCN 2025",
+    pages: ["figs/ccn2025_fig1.png"],
+    back: "#publications",
+    paper: "https://openreview.net/forum?id=DA35yjfe6v"
+  },
+  "figure-ccn-2024": {
+    title: "High-Fidelity Movie Reconstruction based on the fMRI decoding of Hierarchical Brain Activity",
+    meta: "Figure 1 · CCN 2024",
+    pages: ["figs/ccn2024_fig1.png"],
+    back: "#publications",
+    paper: "https://2024.ccneuro.org/pdf/465_Paper_authored_CCN-MGJ_Authored.pdf"
+  }
+};
+
+function byId(id) { return document.getElementById(id); }
+
+function link(href, text) {
+  var a = document.createElement("a");
+  a.href = href;
+  a.textContent = text;
+  return a;
+}
+
+document.addEventListener("click", function (e) {
+  var b = e.target.closest ? e.target.closest(".more") : null;
+  if (!b) { return; }
+  var p = b.previousElementSibling;
+  var open = p.classList.toggle("open");
+  b.textContent = open ? "less" : "more";
+  b.setAttribute("aria-expanded", open ? "true" : "false");
+});
+function route() {
+  var name = location.hash.replace("#", "");
+  var view = VIEWS[name];
+  var home = byId("home"), viewer = byId("viewer"), nav = byId("topnav");
+  if (!view) {
+    viewer.hidden = true;
+    home.hidden = false;
+    nav.hidden = false;
+    var target = name && byId(name);
+    if (target) { target.scrollIntoView(); }
+    return;
+  }
+  home.hidden = true;
+  nav.hidden = true;
+  viewer.hidden = false;
+  byId("viewer-title").textContent = view.title;
+  byId("viewer-meta").textContent = view.meta;
+  byId("viewer-back").href = view.back;
+
+  var pages = byId("viewer-pages");
+  var actions = byId("viewer-actions");
+  pages.textContent = "";
+  actions.textContent = "";
+  view.pages.forEach(function (src, i) {
+    var frame = link(src, "");
+    frame.className = "viewer-frame";
+    var img = document.createElement("img");
+    img.src = src;
+    img.alt = view.title + (view.pages.length > 1 ? ", page " + (i + 1) : "");
+    frame.appendChild(img);
+    pages.appendChild(frame);
+    var label = view.pages.length > 1 ? "Open page " + (i + 1) + " at full size" : "Open the image at full size";
+    actions.appendChild(link(src, label));
+  });
+  if (view.pdf) { actions.appendChild(link(view.pdf, "Download PDF")); }
+  if (view.paper) { actions.appendChild(link(view.paper, "Paper")); }
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
