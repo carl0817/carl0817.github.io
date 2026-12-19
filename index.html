@@ -321,19 +321,19 @@ footer {
   .viewer { gap: 20px; }
   .topnav-inner { padding: 10px 20px; gap: 18px; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
   .topnav-inner::-webkit-scrollbar { display: none; }
-  .intro { grid-template-columns: 84px 1fr; gap: 16px 18px; align-items: center; }
-  .intro-text { display: contents; }
-  .intro-text > * { grid-column: 1 / -1; }
-  .intro-text > h1 { grid-column: 2; grid-row: 1; align-self: end; }
-  .intro-text > .role { grid-column: 2; grid-row: 2; align-self: start; margin-top: -10px; }
-  .intro .portrait { grid-column: 1; grid-row: 1 / span 2; }
+  .intro { grid-template-columns: 1fr; gap: 20px; }
+  .intro .portrait { order: -1; justify-self: center; }
+  .intro-text > h1, .intro-text > .role { text-align: center; }
+  .intro-text > .role { margin-top: -8px; }
+  .role .rsep { display: none; }
+  .role .runi { display: block; }
   .links .full { display: none; }
   .links .short { display: inline; }
   .place .sep { display: none; }
   .place .loc, .place .when { display: block; }
   .summary { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
-  .portrait { margin-top: 0; width: 84px; }
-  h1 { font-size: 27px; }
+  .portrait { margin-top: 0; width: 132px; }
+  h1 { font-size: 30px; }
   .viewer h1 { font-size: 22px; }
   .paper { grid-template-columns: 1fr; gap: 12px; }
   .thumb { width: 100%; }
@@ -364,7 +364,7 @@ footer {
   <header class="intro" id="about">
     <div class="intro-text">
       <h1>Myeonggyo Jeong</h1>
-      <p class="role">Integrated M.S.–Ph.D. student · Sungkyunkwan University</p>
+      <p class="role">Integrated M.S.–Ph.D. student<span class="rsep"> · </span><span class="runi">Sungkyunkwan University</span></p>
       <p>I am a student in the integrated M.S.–Ph.D. program of the Department of Biomedical Engineering at <a href="https://www.skku.edu/eng/">Sungkyunkwan University</a>, advised by <a href="https://scholar.google.com/citations?user=N7uX1isAAAAJ&hl=en">Seok-Jun Hong</a>. My research is in <strong class="key">NeuroAI</strong>, where neuroscience and artificial intelligence have begun to constrain one another. <strong class="key">Foundation models</strong> and <strong class="key">generative models</strong> trained at scale on natural images, video and language develop internal representations that resemble those of the human brain, and this resemblance has changed the purpose of <strong class="key">brain decoding</strong>. Once a demonstration that mental content could be recovered at all, decoding now serves as a measurement: what can be recovered from neural activity, and through which model, indicates what the brain represents and how that representation is organized. I use these models as instruments for studying the human brain.</p>
       <p>My broader interest is in <strong class="key">intelligence</strong> itself. The brain maintains a model of the world and revises it continually from incomplete sensory evidence, and I seek to understand how far the <strong class="key">world models</strong> now emerging in artificial intelligence follow the same principles, and where the two still diverge.</p>
       <ul class="links">
