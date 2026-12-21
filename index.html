@@ -123,6 +123,7 @@ main, .viewer {
   align-items: start;
 }
 .intro-text { display: flex; flex-direction: column; gap: 16px; }
+.intro-text > p:not(.role) { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 h1 {
   margin: 0;
   font-family: var(--display);
@@ -223,7 +224,6 @@ h3 {
   font-size: 17px;
   font-weight: 600;
   line-height: 1.35;
-  text-wrap: balance;
 }
 h3 a { color: var(--ink); }
 h3 a:hover { color: var(--accent); }
@@ -341,7 +341,6 @@ footer {
   .links .short { display: inline; }
   .place .sep { display: none; }
   .place .loc, .place .when { display: block; }
-  .summary { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
   .portrait { margin-top: 0; width: 132px; }
   h1 { font-size: 30px; }
   .viewer h1 { font-size: 22px; }
